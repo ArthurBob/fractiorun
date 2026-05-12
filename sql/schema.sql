@@ -14,7 +14,8 @@ SET time_zone = "+00:00";
 CREATE TABLE athlete (
     athlete_id  INT PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR(255) NOT NULL,
-    prenom VARCHAR(255)
+    prenom VARCHAR(255),
+    photo_url VARCHAR(255)
 );
 
 -- Structure de la table `user`
@@ -25,7 +26,7 @@ CREATE TABLE user (
     adresse_mail VARCHAR(75) NOT NULL UNIQUE,
     mdp VARCHAR(400) NOT NULL,
     distance INT NOT NULL,
-    vitesse_max_5km INT NOT NULL,
+    temps_5km INT NOT NULL,
     frequence INT NOT NULL,
     role ENUM('user', 'admin') DEFAULT 'user'
 );
