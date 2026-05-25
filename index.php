@@ -1,0 +1,44 @@
+<?php
+/**
+ * FractioRun
+ * Fichier : index.php
+ * Rôle    : Point d'entrée
+ * Auteur  : Arthur BOBEUF & Elisabeth LALOUX
+ * Date    : Mai 2026
+ */
+
+session_start();
+require_once 'config/config.php';
+
+$page = isset($_GET['page'])? $_GET['page'] : 'accueil';
+
+switch ($_page) {
+    case 'accueil':
+        requiere_once 'app/controllers/AuthController.php';
+        break;
+    case 'login':
+        requiere_once 'app/controllers/AuthController.php';
+        break;
+    case 'inscription':
+        require_once 'app/controllers/AuthController.php';
+        break;
+    case 'profil':
+        require_once 'app/controllers/UserController.php';
+        break;
+    case 'plan':
+        require_once 'app/controllers/PlanController.php';
+        break;
+    case 'seance':
+        require_once 'app/controllers/SeanceController.php';
+        break;
+    case 'admin':
+        require_once 'app/controllers/AdminController.php';
+        break;
+    case 'logout':
+        require_once 'app/controllers/AuthController.php';
+        break;
+    default:
+        require_once 'app/controllers/AuthController.php';
+        break;
+}
+?>
