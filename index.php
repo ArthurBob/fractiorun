@@ -7,12 +7,17 @@
  * Date    : Mai 2026
  */
 
+//ini_set('display_errors', 1);
+//error_reporting(E_ALL);
+
 session_start();
 require_once 'config/config.php';
 
 $page = isset($_GET['page'])? $_GET['page'] : 'accueil';
 
-include("app/views/layouts/header.php");
+if($page!='login'){
+    include("app/views/layouts/header.php");
+}
 
 switch ($page) {
     case 'accueil':

@@ -7,7 +7,7 @@
  * Date    : Mai 2026
  */
 
-require_once '../../lib/maLibSQL.pdo.php';
+require_once 'lib/maLibSQL.pdo.php';
 
 function getUserByPseudo($pseudo)
 {
