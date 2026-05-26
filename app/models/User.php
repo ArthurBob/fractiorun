@@ -13,7 +13,7 @@ function getUserByPseudo($pseudo)
 {
     $pseudo = proteger($pseudo);
     $SQL = "SELECT * FROM user WHERE pseudo = '$pseudo'";
-    $res = SQLSelect($sql);
+    $res = SQLSelect($SQL);
     if ($res) {
         $tab = parcourRs($res);
         return $tab[0];
