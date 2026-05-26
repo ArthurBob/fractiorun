@@ -8,8 +8,8 @@
  * Date    : Mai 2026
  */
 
-require_once '../../lib/maLibSQL.pdo.php';
-require_once '../../MaLibUtils.php';
+require_once __DIR__ . '/../../lib/maLibSQL.pdo.php';
+require_once __DIR__ . '/../../MaLibUtils.php';
 
 function getAllSeances(){
     $SQL="SELECT *
