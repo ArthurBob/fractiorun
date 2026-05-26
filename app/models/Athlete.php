@@ -17,6 +17,7 @@ function getAllAthletes(){
 }
 
 function getAthleteById($athlete_id){
+    $athlete_id = proteger($athlete_id);
     $SQL="SELECT nom, prenom, photo_url 
     FROM athlete
     WHERE athlete_id=$athlete_id";
