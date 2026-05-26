@@ -1,5 +1,14 @@
 <?php
-require_once 'maLibSQL.pdo.php';
+
+/**
+ * FractioRun
+ * Fichier : models/Athlete.php
+ * Rôle    : Requêtes SQL sur la table user
+ * Auteur  : Elisabeth LALOUX
+ * Date    : Mai 2026
+ */
+
+require_once '../../lib/maLibSQL.pdo.php';
 
 function getAllAthletes(){
     $SQL="SELECT *

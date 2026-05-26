@@ -7,7 +7,7 @@
  * Date    : Mai 2026
  */
 
-require_once 'lib/maLibSQL.pdo.php';
+require_once '../../lib/maLibSQL.pdo.php';
 
 function getUserByPseudo($pseudo)
 {
@@ -25,8 +25,8 @@ function getUserByPseudo($pseudo)
 function getUserById($id)
 {
     $id = proteger($id);
-    $SQL = "SELECT * FROM user WHERE id_user = '$id'";
-    $res = SQLSelect($sql);
+    $SQL = "SELECT * FROM user WHERE user_id = '$id'";
+    $res = SQLSelect($SQL);
     if ($res) {
         $tab = parcourRs($res);
         return $tab[0];

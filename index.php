@@ -12,12 +12,14 @@ require_once 'config/config.php';
 
 $page = isset($_GET['page'])? $_GET['page'] : 'accueil';
 
-switch ($_page) {
+include("app/views/layouts/header.php");
+
+switch ($page) {
     case 'accueil':
-        requiere_once 'app/controllers/AuthController.php';
+        require_once 'app/controllers/AuthController.php';
         break;
     case 'login':
-        requiere_once 'app/controllers/AuthController.php';
+        require_once 'app/controllers/AuthController.php';
         break;
     case 'inscription':
         require_once 'app/controllers/AuthController.php';

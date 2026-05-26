@@ -1,7 +1,15 @@
 <?php
 
-require_once 'maLibSQL.pdo.php';
-require_once 'MaLibUtils.php';
+/**
+ * FractioRun
+ * Fichier : models/Seance.php
+ * Rôle    : Requêtes SQL sur la table user
+ * Auteur  : Elisabeth LALOUX
+ * Date    : Mai 2026
+ */
+
+require_once '../../lib/maLibSQL.pdo.php';
+require_once '../../MaLibUtils.php';
 
 function getAllSeances(){
     $SQL="SELECT *
@@ -31,7 +39,7 @@ function updateSeance($distance_course, $recuperation, $allure, $cycle, $distanc
     $priorite = proteger($priorite);
     $athlete_id = proteger($athlete_id);
 
-    $SQL="UPDATE seance SET distance_course = '$distance_course', recuperation = '$recuperation', allure='$allure', cycle='$cycle', distance_entrainement='$distance_entrainement', priorite='$priorite', athlete_id='athlete_id'";
+    $SQL="UPDATE seance SET distance_course = '$distance_course', recuperation = '$recuperation', allure='$allure', cycle='$cycle', distance_entrainement='$distance_entrainement', priorite='$priorite', athlete_id='$athlete_id'";
     return SQLUpdate($SQL);
 }
 
