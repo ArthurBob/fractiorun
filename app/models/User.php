@@ -11,7 +11,64 @@ require_once 'lib/maLibSQL.pdo.php';
 
 function getUserByPseudo($pseudo)
 {
-    global $pdo;
-    $SQL = "SELECT pseudo, user_id, adresse_mail, mdp, distance, temps_5km, frequence, role FROM user"
-    return SQLGetChamp($SQL);
+    $pseudo = proteger($pseudo);
+    $SQL = "SELECT * FROM user WHERE pseudo = '$pseudo'";
+    $res = SQLSelect($sql);
+    if ($res) {
+        $tab = parcourRs($res);
+        return $tab[0];
+    }
+    
+    return false;
+}
+
+function getUserById($id)
+{
+    $id = proteger($id);
+    $SQL = "SELECT * FROM user WHERE id_user = '$id'";
+    $res = SQLSelect($sql);
+    if ($res) {
+        $tab = parcourRs($res);
+        return $tab[0];
+    }
+    
+    return false;
+}
+
+function createUser($pseudo, $mail, $mdp, $distance, $temps_5km, $frequence)
+{
+    $pseudo = proteger($pseudo);
+    $mail = proteger($mail);
+    $distance = proteger($distance);
+    $temps_5km = proteger($temps_5km);
+    $frequence = proteger($frequence);
+    $mdp_hash  = password_hash($mdp, PASSWORD_DEFAULT);
+
+    $sql = "INSERT INTO user (pseudo, adresse_mail, mdp, distance, temps_5km, frequence, role)
+            VALUES ('$pseudo', '$mail', '$mdp_hash', '$distance', '$temps_5km', '$frequence', 'user')";
+
+    return SQLInsert($sql);
+}
+
+
+function updateUser($id, $distance, $temps_5km, $frequence)
+{
+    $id = proteger($id);
+    $distance = proteger($distance);
+    $temps_5km = proteger($temps_5km);
+    $frequence = proteger($frequence);
+
+    $sql = "UPDATE user SET distance = '$distance', temps_5km = '$temps_5km', frequence = '$frequence' WHERE user_id = '$id'";
+    return SQLUpdate($sql);
+}
+
+function pseudoExists($pseudo)
+{
+    $pseudo = proteger($pseudo);
+    
+    $sql = "SELECT COUNT(*) FROM user WHERE pseudo = '$pseudo'";
+    
+    $count = SQLGetChamp($sql);
+    
+    return $count > 0; // TRUE si pseudo déjà pris, FALSE sinon
 }
