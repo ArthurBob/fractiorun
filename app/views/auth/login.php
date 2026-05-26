@@ -37,7 +37,7 @@
                 </div>
                 <input type="text" name="distance" placeholder="distance">
 
-                <button type="submit" name="action" value="Inscription">Inscription</button>
+                <button type="submit" name="action" value="Inscription">S'inscrire</button>
             </form>
         </div>
     </div>
