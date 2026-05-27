@@ -14,7 +14,14 @@ if($action){
         case 'Connexion':
             $login = valider("pseudo");
             $passe = valider("passe");
-            if(verifUser($login, $passe)){
+            $user = verifUser($login, $passe);
+            if($user){
+                $_SESSION['user_id']    = $user['user_id'];
+                $_SESSION['pseudo']     = $user['pseudo'];
+                $_SESSION['adresse_mail']       = $user['adresse_mail'];
+                $_SESSION['temps_5km'] = $user['temps_5km'];
+                $_SESSION['frequence']  = $user['frequence'];
+                $_SESSION['role']       = $user['role'];
                 header('Location: index.php?page=profil');
                 exit();
             } else {

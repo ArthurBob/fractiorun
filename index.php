@@ -35,7 +35,11 @@ switch ($page) {
         require_once 'app/views/auth/inscription.php';
         break;
     case 'profil':
-        require_once 'app/views/profil/profil.php';
+                if(isset($_POST['action'])) {
+            require_once 'app/controllers/UserController.php';
+        } else {
+            require_once 'app/views/profil/profil.php';
+        }
         break;
     case 'plan':
         require_once 'app/controllers/PlanController.php';

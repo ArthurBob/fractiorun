@@ -9,13 +9,13 @@
 <div class="form-box" id="register-form">
             <form action="index.php" method="post">
                 <h2>Profil</h2>
-                <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" placeholder="pseudo"></div>
-                <div class="input-group"><p>Adresse mail</p><input type="text" name="mail" placeholder="adresse mail"></div>
+                <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" value="<?= $_SESSION['pseudo'] ?>" placeholder="pseudo"></div>
+                <div class="input-group"><p>Adresse mail</p><input type="text" name="mail" value="<?= $_SESSION['adresse_mail'] ?>" placeholder="adresse mail"></div>
                 <div class="input-group"><p>Modifier mot de passe</p><input type="password" name="passe" placeholder="modifier mot de passe"></div>
                 <div class="input-group">
                     <p>Vitesse max</p>
                     <div class="input-icon">
-                        <input type="text" name="vitesse_max" placeholder="vitesse max sur 5km">
+                        <input type="text" name="temps_5km" value="<?= $_SESSION['temps_5km'] ?>" placeholder="vitesse max sur 5km">
                         <i class="fa-solid fa-pencil"></i>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                         <option value="7">7</option>
                     </select>
                 </div>
-                <button type="submit" name="action" value="Engregistrer">Enregistrer</button>
+                <button type="submit" name="action" value="Enregistrer">Enregistrer</button>
             </form>
         </div>
     </div>
