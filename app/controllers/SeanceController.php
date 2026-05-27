@@ -6,3 +6,13 @@
  * Auteur  : Arthur BOBEUF
  * Date    : Mai 2026
  */
+
+include_once "lib/maLibUtils.php";
+include_once "lib/maLibSQL.pdo.php";
+include_once "lib/maLibSecurisation.php";
+include_once "app/models/Seance.php";
+
+$action = getAllSeances();
+require_once 'app/views/seance/catalogue.php';
+
+?>
