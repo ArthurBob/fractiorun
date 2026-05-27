@@ -1,6 +1,6 @@
 <?php
 $BDD_host="localhost";
-$BDD_user="root";
-$BDD_password="root"; 
-$BDD_base="fractiorun";
+$BDD_user="elaloux";
+$BDD_password="LesPetzls3!"; 
+$BDD_base="FractioRun";
 ?>
