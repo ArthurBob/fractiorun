@@ -20,9 +20,13 @@ function getAllSeances(){
     }
     return false;
 }
+
 function getSeanceById($seance_id) {
     $seance_id = proteger($seance_id);
-    $sql = "SELECT * FROM seance WHERE seance_id = '$seance_id'";
+    $sql = "SELECT s.*, a.nom, a.prenom, a.photo_url 
+            FROM seance s
+            LEFT JOIN athlete a ON s.athlete_id = a.athlete_id
+            WHERE s.seance_id = '$seance_id'";
     $res = SQLSelect($sql);
     if ($res) {
         return parcoursRs($res)[0];
