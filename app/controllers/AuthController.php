@@ -48,6 +48,12 @@ if($action){
     ob_end_flush();
 }
 
-require_once __DIR__ . '/../views/auth/login.php';
+if (isset($_GET['page']) && $_GET['page'] === 'accueil') {
+    require_once __DIR__ . '/../views/auth/accueil.php';
+} elseif (isset($_GET['page']) && $_GET['page'] === 'inscription') {
+    require_once __DIR__ . '/../views/auth/inscription.php';
+} else {
+    require_once __DIR__ . '/../views/auth/login.php';
+}
 
 ?>
