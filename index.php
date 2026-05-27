@@ -25,7 +25,11 @@ switch ($page) {
         require_once 'app/views/auth/accueil.php';
         break;
     case 'login':
-        require_once 'app/views/auth/login.php';
+        if(isset($_POST['action'])) {
+            require_once 'app/controllers/AuthController.php';
+        } else {
+            require_once 'app/views/auth/login.php';
+        }
         break;
     case 'inscription':
         require_once 'app/views/auth/inscription.php';
