@@ -42,12 +42,6 @@ h2{
     color: #8B0000;
 }
 
-.form-box p {
-    color: #8B0000;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-}
-
 ::placeholder{
     color: #FFFFFF;
 }
@@ -78,12 +72,6 @@ button {
     box-sizing: border-box;
 }
 
-.radio-group .question{
-    min-width: 180px;
-    font-weight: bold;
-    text-align: left;
-}
-
 select {
     width: 100%;
     padding: 12px;
@@ -97,6 +85,24 @@ select {
     box-sizing: border-box;
 }
 
-label {
-    display: none; /* cache le label "Fréquence" */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    margin-bottom: 0; /* annule le margin-bottom de ton input global */
+}
+
+.input-group p{
+    min-width: 150px;  /* tous les labels auront la même largeur */
+    text-align: left;
+    margin: 0;
+    color: #8B0000;
+}
+
+.input-group select {
+    margin-bottom: 0;
 }
