@@ -8,7 +8,7 @@
     <div class="container">
         <h1>FractioRun</h1>
         <div class="form-box" id="login-form">
-            <form action="index.php" method="post">
+            <form action="index.php?page=login" method="post">
                 <h2>Se connecter</h2>
                 <input type="text" name="pseudo" placeholder="pseudo">
                 <input type="password" name="passe" placeholder="Mot de passe">

@@ -6,16 +6,17 @@
 
 <body>
 <div class="form-box" id="register-form">
-            <form action="index.php" method="post">
+            <form action="index.php?page=login" method="post">
                 <h2>Inscription</h2>
                 <input type="text" name="pseudo" placeholder="pseudo">
                 <input type="text" name="mail" placeholder="adresse mail">
                 <input type="password" name="passe" placeholder="Mot de passe">
                 <input type="text" name="vitesse_max" placeholder="vitesse max sur 5km">
+                <input type="text" name="distance" placeholder="Distance cible (ex: 10)">
                 <div class="radio-group">
                     <div id="frequence">
                     <label for="frequence">Fréquence</label>
-                    <select name="frequence" id="fréquence">
+                    <select name="frequence" id="frequence">
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>

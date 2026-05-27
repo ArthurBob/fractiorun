@@ -15,7 +15,7 @@ function getUserByPseudo($pseudo)
     $SQL = "SELECT * FROM user WHERE pseudo = '$pseudo'";
     $res = SQLSelect($SQL);
     if ($res) {
-        $tab = parcourRs($res);
+        $tab = parcoursRs($res);
         return $tab[0];
     }
     
@@ -28,7 +28,7 @@ function getUserById($id)
     $SQL = "SELECT * FROM user WHERE user_id = '$id'";
     $res = SQLSelect($SQL);
     if ($res) {
-        $tab = parcourRs($res);
+        $tab = parcoursRs($res);
         return $tab[0];
     }
     
@@ -71,4 +71,23 @@ function pseudoExists($pseudo)
     $count = SQLGetChamp($sql);
     
     return $count > 0; // TRUE si pseudo déjà pris, FALSE sinon
+}
+
+
+// Vérifie login/passe en BDD — retourne l'id si OK, false sinon
+function verifUserBdd($pseudo, $passe) {
+    $user = getUserByPseudo($pseudo);
+    
+    if ($user && password_verify($passe, $user['mdp'])) {
+        return $user['user_id']; // retourne l'id, pas juste true
+    }
+    return false;
+}
+
+// Vérifie si l'utilisateur est admin — retourne true ou false
+function isAdmin($id) {
+    $id = proteger($id);
+    $sql = "SELECT role FROM user WHERE user_id = '$id'";
+    $role = SQLGetChamp($sql);
+    return $role === 'admin';
 }
