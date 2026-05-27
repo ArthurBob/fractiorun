@@ -22,13 +22,13 @@ if(!in_array($page, $pages_sans_header)){
 
 switch ($page) {
     case 'accueil':
-        require_once 'app/controllers/AuthController.php';
+        require_once 'app/views/auth/accueil.php';
         break;
     case 'login':
-        require_once 'app/controllers/AuthController.php';
+        require_once 'app/views/auth/login.php';
         break;
     case 'inscription':
-        require_once 'app/controllers/AuthController.php';
+        require_once 'app/views/auth/inscription.php';
         break;
     case 'profil':
         require_once 'app/controllers/UserController.php';
@@ -46,7 +46,7 @@ switch ($page) {
         require_once 'app/controllers/AuthController.php';
         break;
     default:
-        require_once 'app/controllers/AuthController.php';
+        require_once 'app/views/auth/accueil.php';
         break;
 }
 ?>

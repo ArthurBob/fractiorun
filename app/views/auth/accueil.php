@@ -73,7 +73,7 @@
         <p class="card-heading">Bienvenue sur<br>FractioRun !</p>
 
         <a href="index.php?page=login">
-            <button class="btn btn-primary">S'inscrire</button>
+            <button class="btn btn-primary">Se connecter</button>
         </a>
         <a href="index.php?page=inscription">
             <button class="btn btn-secondary">Créer un compte</button>
