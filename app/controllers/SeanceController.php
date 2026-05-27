@@ -12,7 +12,7 @@ include_once "lib/maLibSQL.pdo.php";
 include_once "lib/maLibSecurisation.php";
 include_once "app/models/Seance.php";
 
-$action = getAllSeances();
-require_once 'app/views/seance/catalogue.php';
+$seances = getAllSeances();
+require_once 'app/views/seance/plan_hebdo.php';
 
 ?>

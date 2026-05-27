@@ -36,3 +36,4 @@ function clearPlanByUser($user_id)
     $sql = "DELETE FROM plan_hebdo WHERE user_id = '$user_id'";
     return SQLUpdate($sql);
 }
+?>

@@ -55,4 +55,14 @@ function deleteSeance($seance_id){
     return SQLUpdate($SQL);
 }
 
+
+function getSeancesRecommandees($distance, $frequence)
+{
+    $SQL="SELECT * FROM seance WHERE distance_entrainement = '$distance' ORDER BY priorite ASC, RAND() LIMIT $frequence";
+    $res = SQLSelect($SQL);
+    if ($res) {
+        return parcoursRs($res);
+    }
+    return false;
+}
 ?>
