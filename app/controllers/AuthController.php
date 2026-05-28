@@ -20,9 +20,19 @@ if($action){
     switch($action){
         case 'Connexion':
             $login = valider("pseudo");
-            $passe = valider("passe");
-            if(verifUser($login, $passe)){
-                header('Location: index.php?page=plan');
+            $passe = $_POST['passe'];
+            $user_id = verifUserBdd($login, $passe);  // retourne l'id ou false
+            if($user_id){
+                $user = getUserById($user_id);
+                $_SESSION['user_id']      = $user_id;
+                $_SESSION['pseudo']       = $user['pseudo'];
+                $_SESSION['adresse_mail'] = $user['adresse_mail'];
+                $_SESSION['temps_5km']    = $user['temps_5km'];
+                $_SESSION['frequence']    = $user['frequence'];
+                $_SESSION['distance']     = $user['distance'];
+                $_SESSION['role']         = $user['role'];
+                $_SESSION['connecte']     = true;
+                header('Location: index.php?page=profil');
                 exit();
             } else {
                 header('Location: index.php?page=login');
@@ -49,6 +59,10 @@ if($action){
             }
 
             createUser($pseudo, $mail, $passe, $distance, $vitesse_max, $frequence);
+            if (pseudoExists($pseudo)) {
+                header('Location: index.php?page=inscription&erreur=pseudo_existe');
+                exit();
+            }
             header('Location: index.php?page=login');
             exit();
             break;
