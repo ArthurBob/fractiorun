@@ -51,14 +51,22 @@ function createUser($pseudo, $mail, $mdp, $distance, $temps_5km, $frequence)
 }
 
 
-function updateUser($id, $distance, $temps_5km, $frequence)
+function updateUser($id, $pseudo, $adresse_mail, $mdp, $distance, $temps_5km, $frequence)
 {
     $id = proteger($id);
+    $pseudo = proteger($pseudo);
+    $adresse_mail = proteger($adresse_mail);
     $distance = proteger($distance);
     $temps_5km = proteger($temps_5km);
     $frequence = proteger($frequence);
 
-    $sql = "UPDATE user SET distance = '$distance', temps_5km = '$temps_5km', frequence = '$frequence' WHERE user_id = '$id'";
+    if(empty($mdp)){        //si champ mdp est vide
+        $sql = "UPDATE user SET pseudo = '$pseudo', adresse_mail='$adresse_mail', distance = '$distance', temps_5km = '$temps_5km', frequence = '$frequence' WHERE user_id = '$id'";
+    }else{
+        $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
+        $sql = "UPDATE user SET pseudo = '$pseudo', adresse_mail='$adresse_mail', mdp='$mdp_hash', distance = '$distance', temps_5km = '$temps_5km', frequence = '$frequence' WHERE user_id = '$id'";
+    }
+
     return SQLUpdate($sql);
 }
 

@@ -7,10 +7,10 @@
 
 <body>
 <div class="form-box" id="register-form">
-            <form action="index.php" method="post">
+            <form action="index.php?page=profil" method="post">
                 <h2>Profil</h2>
                 <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" value="<?= $_SESSION['pseudo'] ?>" placeholder="pseudo"></div>
-                <div class="input-group"><p>Adresse mail</p><input type="text" name="mail" value="<?= $_SESSION['adresse_mail'] ?>" placeholder="adresse mail"></div>
+                <div class="input-group"><p>Adresse mail</p><input type="text" name="adresse_mail" value="<?= $_SESSION['adresse_mail'] ?>" placeholder="adresse mail"></div>
                 <div class="input-group"><p>Modifier mot de passe</p><input type="password" name="passe" placeholder="modifier mot de passe"></div>
                 <div class="input-group">
                     <p>Vitesse max</p>
@@ -22,25 +22,17 @@
                 <div class="input-group">
                     <p>Fréquence</p>
                     <select name="frequence" id="fréquence">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                        <option value="6">6</option>
-                        <option value="7">7</option>
+                        <?php for($i=1; $i<=7; $i++): ?>
+                            <option value="<?= $i ?>" <?= $_SESSION['frequence'] == $i ? 'selected' : '' ?>><?= $i ?></option>
+                        <?php endfor; ?>
                     </select>
                 </div>
                 <div class="input-group">
                     <p>Distance</p>
                     <select name="distance" id="distance">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                        <option value="6">6</option>
-                        <option value="7">7</option>
+                        <?php for($i=1; $i<=7; $i++): ?>
+                            <option value="<?= $i ?>" <?= $_SESSION['distance'] == $i ? 'selected' : '' ?>><?= $i ?></option>
+                        <?php endfor; ?>
                     </select>
                 </div>
                 <button type="submit" name="action" value="Enregistrer">Enregistrer</button>

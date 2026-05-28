@@ -21,13 +21,18 @@ if($action){
         case 'Enregistrer':
 
             $id = $_SESSION['user_id'];
+            $pseudo = valider("pseudo");
+            $adresse_mail = valider("adresse_mail");
+            $mdp       = $_POST['passe'];
             $distance = valider("distance");
             $temps_5km = valider("temps_5km");
             $frequence = valider("frequence");
             
-            updateUser($id, $distance, $temps_5km, $frequence);
+            updateUser($id, $pseudo, $adresse_mail, $mdp, $distance, $temps_5km, $frequence);
 
             //on met à jour les variables de session avec les nouvelles valeurs
+            $_SESSION['pseudo'] = $pseudo;
+            $_SESSION['adresse_mail'] = $adresse_mail;
             $_SESSION['temps_5km'] = $temps_5km;
             $_SESSION['frequence']  = $frequence;
             $_SESSION['distance']  = $distance;

@@ -13,15 +13,18 @@ if($action){
     switch($action){
         case 'Connexion':
             $login = valider("pseudo");
-            $passe = valider("passe");
-            $user = verifUser($login, $passe);
-            if($user){
-                $_SESSION['user_id']    = $user['user_id'];
-                $_SESSION['pseudo']     = $user['pseudo'];
-                $_SESSION['adresse_mail']       = $user['adresse_mail'];
-                $_SESSION['temps_5km'] = $user['temps_5km'];
-                $_SESSION['frequence']  = $user['frequence'];
-                $_SESSION['role']       = $user['role'];
+            $passe = $_POST['passe'];
+            $user_id = verifUserBdd($login, $passe);  // retourne l'id ou false
+            if($user_id){
+                $user = getUserById($user_id);
+                $_SESSION['user_id']      = $user_id;
+                $_SESSION['pseudo']       = $user['pseudo'];
+                $_SESSION['adresse_mail'] = $user['adresse_mail'];
+                $_SESSION['temps_5km']    = $user['temps_5km'];
+                $_SESSION['frequence']    = $user['frequence'];
+                $_SESSION['distance']     = $user['distance'];
+                $_SESSION['role']         = $user['role'];
+                $_SESSION['connecte']     = true;
                 header('Location: index.php?page=profil');
                 exit();
             } else {
@@ -33,7 +36,7 @@ if($action){
         case 'Inscription':
             $pseudo      = valider("pseudo");
             $mail        = valider("mail");
-            $passe       = valider("passe");
+            $passe       = $_POST['passe'];
             $vitesse_max = valider("vitesse_max");
             $frequence   = valider("frequence");
             $distance    = valider("distance");

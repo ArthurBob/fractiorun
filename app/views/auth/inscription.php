@@ -10,6 +10,7 @@
                 <h2>Inscription</h2>
                 <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" placeholder="pseudo"></div>
                 <div class="input-group"><p>Adresse mail</p><input type="text" name="mail" placeholder="adresse mail"></div>
+                <div class="input-group"><p>Mot de passe</p><input type="password" name="passe" placeholder="mot de passe"></div>
                 <div class="input-group"><p>Vitesse max</p><input type="text" name="vitesse_max" placeholder="vitesse max sur 5km"></div>
                 <div class="input-group">
                     <p>Fréquence</p>
