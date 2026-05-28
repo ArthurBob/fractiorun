@@ -72,12 +72,12 @@
         <div class="admin-row">
             <span>Séance <?= $i ?> : <?= $seance['cycle'] ?> × <?= $seance['distance_course'] ?>m</span>
             <div class="btn-actions">
-                <!-- Bouton Modifier -->
+                
                 <a href="index.php?page=admin&action=form&id=<?= $seance['seance_id'] ?>">
                     <button class="btn-modifier">Modifier séance ✎</button>
                 </a>
 
-                <!-- Bouton Supprimer -->
+                
                 <form action="index.php?page=admin" method="post" style="display:inline;">
                     <input type="hidden" name="seance_id" value="<?= $seance['seance_id'] ?>">
                     <button type="submit" name="action" value="Supprimer" class="btn-supprimer">Supprimer séance ✕</button>
@@ -87,7 +87,7 @@
         <?php $i++; ?>
     <?php endforeach; ?>
 
-    <!-- Bouton Ajouter -->
+
     <a href="index.php?page=admin&action=form">
         <button class="btn-ajouter">Ajouter séance</button>
     </a>

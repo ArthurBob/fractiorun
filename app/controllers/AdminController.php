@@ -56,12 +56,12 @@ case 'Modifier':
     break;
     }
 }
-// Si action=form → afficher le formulaire
+
 $actionGet = valider("action");
 if ($actionGet === 'form') {
     $id = valider("id");
     if ($id) {
-        $seance = getSeanceById($id); // pré-remplir si modification
+        $seance = getSeanceById($id);
     }
     require_once 'app/views/admin/form_seance.php';
     exit();
