@@ -4,12 +4,12 @@
  * Fichier : index.php
  * Rôle    : Point d'entrée
  * Auteur  : Arthur BOBEUF & Elisabeth LALOUX
- * Date    : Mai 2026
+ * Date    : 26 Mai 2026
  */
 
 //ini_set('display_errors', 1);
 //error_reporting(E_ALL);
-
+ob_start();
 session_start();
 require_once 'config/config.php';
 

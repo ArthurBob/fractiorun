@@ -1,12 +1,13 @@
 <head>
   <link rel="stylesheet" href="public/css/header.css">
+  
 </head>
 
 <body>
   
   <nav class="nav-bar">
     <div class="nav-left">
-      <a href="index.php" class="nav-logo">
+      <a href="index.php?page=plan" class="nav-logo">
         <img src="public/assets/logo.png" alt="FractioRun" height="50">
       </a>
 
@@ -26,5 +27,3 @@
       </button>
     </form>
   </nav>
-
-</body>

@@ -106,7 +106,7 @@
             </div>
             <div class="seance-row">
                 <span>Allure (% de VMA) :</span>
-                <span><?= $allureCible ?> s/km</span>
+                <span><?= $allureFormatee ?> /km</span>
             </div>
             <div class="seance-row">
                 <span>Répétition :</span>

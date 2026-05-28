@@ -30,9 +30,10 @@
                 <div class="input-group">
                     <p>Distance</p>
                     <select name="distance" id="distance">
-                        <?php for($i=1; $i<=7; $i++): ?>
-                            <option value="<?= $i ?>" <?= $_SESSION['distance'] == $i ? 'selected' : '' ?>><?= $i ?></option>
-                        <?php endfor; ?>
+                            <option value="5" <?= $_SESSION['distance'] == 5 ? 'selected' : '' ?>>5km</option>
+                            <option value="10" <?= $_SESSION['distance'] == 10 ? 'selected' : '' ?>>10km</option>
+                            <option value="21" <?= $_SESSION['distance'] == 21 ? 'selected' : '' ?>>21km  (semi marathon)</option>
+                            <option value="42" <?= $_SESSION['distance'] == 42 ? 'selected' : '' ?>>42km (marathon)</option>
                     </select>
                 </div>
                 <button type="submit" name="action" value="Enregistrer">Enregistrer</button>

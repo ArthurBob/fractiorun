@@ -27,13 +27,10 @@
                 <div class="input-group">
                     <p>Distance</p>
                     <select name="distance" id="distance">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                        <option value="6">6</option>
-                        <option value="7">7</option>
+                        <option value="5">5km</option>
+                        <option value="10">10km</option>
+                        <option value="21">21km (semi marathon)</option>
+                        <option value="42">42km (marathon)</option>
                     </select>
                 </div>
                 <button type="submit" name="action" value="Inscription">S'inscrire</button>

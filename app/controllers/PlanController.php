@@ -7,14 +7,17 @@
  * Date    : Mai 2026
  */
 
+
 include_once "lib/maLibUtils.php";
 include_once "lib/maLibSQL.pdo.php";
 include_once "lib/maLibSecurisation.php";
 include_once "app/models/Seance.php";
 include_once "app/models/User.php";
 
-$Connecte = $_SESSION['idUser'];
-$User = getUserById($Connecte);
-$seance_reco = getSeancesRecommandees($User['distance'], $User['frequence']);
+//var_dump($_SESSION['distance']);
+//die();
+
+$Connecte = $_SESSION['user_id'];
+$seance_reco = getSeancesRecommandees($_SESSION['distance'], $_SESSION['frequence']);
 require_once 'app/views/plan/plan_hebdo.php';
 ?>

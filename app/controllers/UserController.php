@@ -20,7 +20,7 @@ if($action){
     switch($action){        
         case 'Enregistrer':
 
-            $id = $_SESSION['user_id'];
+            $id = $_SESSION['idUser'];
             $pseudo = valider("pseudo");
             $adresse_mail = valider("adresse_mail");
             $mdp       = $_POST['passe'];

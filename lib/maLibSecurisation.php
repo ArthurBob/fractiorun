@@ -30,9 +30,17 @@ $id = verifUserBdd($login,$passe);
 	// Le controleur le fait déjà !!
 	$_SESSION["pseudo"] = $login;
 	$_SESSION["idUser"] = $id;
+	$_SESSION["user_id"] = $id;
 	$_SESSION["connecte"] = true;
 	$_SESSION["heureConnexion"] = date("H:i:s");
 	$_SESSION["isAdmin"] = isAdmin($id);
+	$user = getUserById($id);
+    $_SESSION["adresse_mail"] = $user['adresse_mail'];
+    $_SESSION["temps_5km"]    = $user['temps_5km'];
+    $_SESSION["frequence"]    = $user['frequence'];
+    $_SESSION["distance"]     = $user['distance'];
+    $_SESSION["role"]         = $user['role'];
+
 	return true;
 	
 }
@@ -58,5 +66,4 @@ function securiser($urlBad,$urlGood=false)
 			rediriger($urlGood);
 	}
 }
-
 ?>
