@@ -20,7 +20,11 @@
 
       </div>
     </div>
-    <a href="index.php?page=logout" class="btn btn-primary">Se déconnecter</a>
+        <form action="index.php?page=login" method="post">
+      <button type="submit" name="action" value="Logout" class="btn btn-primary">
+        Se déconnecter <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </form>
   </nav>
 
 </body>
