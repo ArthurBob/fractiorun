@@ -66,6 +66,12 @@ if($action){
             header('Location: index.php?page=login');
             exit();
             break;
+        
+        case 'Logout':
+            session_destroy();
+            header("Location: index.php?page=accueil");
+            exit();
+            break;
     }
 
     ob_end_flush();
