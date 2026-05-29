@@ -59,10 +59,7 @@ if($action){
             }
 
             createUser($pseudo, $mail, $passe, $distance, $vitesse_max, $frequence);
-            if (pseudoExists($pseudo)) {
-                header('Location: index.php?page=inscription&erreur=pseudo_existe');
-                exit();
-            }
+
             header('Location: index.php?page=login');
             exit();
             break;

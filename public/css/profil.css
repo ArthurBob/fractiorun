@@ -1,10 +1,5 @@
 body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #8B0000;
     margin: 0;
-    padding: 50px;
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -65,7 +60,7 @@ input{
     text-align: center;
 }
 
-button {
+.form-box button {
     width: 100%;
     padding: 12px;
     background-color: #8B0000;

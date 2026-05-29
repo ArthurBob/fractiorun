@@ -6,7 +6,8 @@
 </head>
 
 <body>
-<div class="form-box" id="register-form">
+    <div class="container">
+        <div class="form-box" id="register-form">
             <form action="index.php?page=profil" method="post">
                 <h2>Profil</h2>
                 <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" value="<?= $_SESSION['pseudo'] ?>" placeholder="pseudo"></div>

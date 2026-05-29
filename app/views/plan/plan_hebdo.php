@@ -48,6 +48,3 @@
         <?php $i++; ?>
     <?php endforeach; ?>
 </div>
-
-</body>
-</html>
