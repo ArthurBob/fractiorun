@@ -15,6 +15,7 @@
                 <input type="password" name="passe" placeholder="Mot de passe">
                 <button type="submit" name="action" value="Connexion">Se connecter <i class="fa-solid fa-right-to-bracket"></i></button>
             </form>
+            <a href="index.php?page=accueil" class="btn-retour">← Retour à l'accueil</a>
         </div>
     </div>
 </body>
