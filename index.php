@@ -15,6 +15,8 @@ require_once 'config/config.php';
 
 $page = isset($_GET['page'])? $_GET['page'] : 'accueil';
 
+$page_courante = $page;
+
 $pages_sans_header = ['login', 'accueil', 'inscription'];
 if(!in_array($page, $pages_sans_header)){
     include("app/views/layouts/header.php");
