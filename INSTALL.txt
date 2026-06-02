@@ -1,0 +1,38 @@
+  FractioRun — Guide d'installation
+  BOBEUF Arthur & LALOUX Elisabeth
+  2 Juin 2026
+
+PRÉREQUS :
+
+- PHP 8.0 ou supérieur
+- MySQL 5.7 ou supérieur
+- Serveur Apache (XAMPP, WAMP, ou Docker)
+- phpMyAdmin
+
+INSTALLATION :
+
+1. Copier le dossier fractiorun/ dans le répertoire web
+
+2. Créer une base de données nommée : fractiorun
+
+3. Importer le fichier sql/fractiorun.sql dans phpMyAdmin
+
+4. Configurer la connexion BDD dans config/config.php :
+   - DB_HOST : localhost
+   - DB_NAME : fractiorun
+   - DB_USER : nom utilisateur MySQL
+   - DB_PASS : mot de passe MySQL
+
+5. Lancer le serveur et accéder à :
+   http://localhost/fractiorun/index.php
+
+COMPTES DE TEST :
+
+Compte utilisateur :
+  Pseudo: user
+  Mot de passe : user
+
+Compte administrateur :
+  Pseudo: root
+  Mot de passe : root
+  Accès: back-office 
