@@ -8,6 +8,20 @@
     <div class="form-box" id="register-form">
         <form action="index.php?page=login" method="post">
             <h2>Inscription</h2>
+
+            <!-- Affichage du message d'erreur selon le paramètre GET reçu -->
+            <?php if (isset($_GET['erreur'])) : ?>
+                <?php if ($_GET['erreur'] === 'pseudo_existe') : ?>
+                    <p style="color:#CC0000; font-size:14px; margin-bottom:12px;">
+                        Ce pseudo est déjà utilisé.
+                    </p>
+                <?php elseif ($_GET['erreur'] === 'mail_existe') : ?>
+                    <p style="color:#CC0000; font-size:14px; margin-bottom:12px;">
+                        Cette adresse mail est déjà utilisée.
+                    </p>
+                <?php endif; ?>
+            <?php endif; ?>
+
             <div class="input-group"><p>Pseudo</p><input type="text" name="pseudo" placeholder="pseudo"></div>
             <div class="input-group"><p>Adresse mail</p><input type="text" name="mail" placeholder="adresse mail"></div>
             <div class="input-group"><p>Mot de passe</p><input type="password" name="passe" placeholder="mot de passe"></div>

@@ -65,18 +65,20 @@
 </style>
 
 <div class="admin-container">
+    <!-- Titre dynamique selon le contexte : ajout ou modification -->
     <h1><?= isset($seance) ? 'Modifier une séance' : 'Ajouter une séance' ?></h1>
 
     <div class="form-container">
         <form action="index.php?page=admin" method="post">
 
-            <!-- Si modification : on envoie l'id -->
+            <!-- En mode modification, on transmet l'id de la séance en champ caché -->
             <?php if (isset($seance) && $seance) : ?>
                 <input type="hidden" name="seance_id" value="<?= $seance['seance_id'] ?>">
             <?php endif; ?>
 
             <div class="form-group">
                 <label>Distance de course (m)</label>
+                <!-- Pré-remplissage en mode modification, vide en mode ajout -->
                 <input type="number" name="distance_course" 
                        value="<?= isset($seance) ? $seance['distance_course'] : '' ?>">
             </div>
@@ -101,6 +103,7 @@
 
             <div class="form-group">
                 <label>Distance d'entraînement (km)</label>
+                <!-- L'option correspondant à la séance existante est pré-sélectionnée -->
                 <select name="distance_entrainement">
                     <option value="5"  <?= (isset($seance) && $seance['distance_entrainement'] == 5)  ? 'selected' : '' ?>>5 km</option>
                     <option value="10" <?= (isset($seance) && $seance['distance_entrainement'] == 10) ? 'selected' : '' ?>>10 km</option>
@@ -115,6 +118,7 @@
                        value="<?= isset($seance) ? $seance['priorite'] : '' ?>">
             </div>
 
+            <!-- Bouton dynamique selon le contexte : modification ou ajout -->
             <?php if (isset($seance) && $seance) : ?>
                 <button type="submit" name="action" value="Modifier" class="btn-submit">Enregistrer les modifications</button>
             <?php else : ?>

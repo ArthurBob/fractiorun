@@ -14,16 +14,19 @@ include_once "app/models/User.php";
 
 $action = valider("action");
 
+// Traitement des actions POST (connexion, inscription, déconnexion)
 if($action){
-    ob_start();
+    ob_start(); // Mise en tampon pour éviter les erreurs de header
 
     switch($action){
         case 'Connexion':
             $login = valider("pseudo");
             $passe = $_POST['passe'];
-            $user_id = verifUserBdd($login, $passe);  // retourne l'id ou false
+            // Vérification des identifiants en BDD — retourne l'id si OK, false sinon
+            $user_id = verifUserBdd($login, $passe);
             if($user_id){
                 $user = getUserById($user_id);
+                // Chargement des données utilisateur en session
                 $_SESSION['user_id']      = $user_id;
                 $_SESSION['pseudo']       = $user['pseudo'];
                 $_SESSION['adresse_mail'] = $user['adresse_mail'];
@@ -35,36 +38,41 @@ if($action){
                 header('Location: index.php?page=profil');
                 exit();
             } else {
-                header('Location: index.php?page=login');
+                // Identifiants incorrects : redirection vers login
+                header('Location: index.php?page=login&erreur=identifiants');
                 exit();
             }
             break;
         
         case 'Inscription':
-            $pseudo = valider("pseudo");
-            $mail= valider("mail");
-            $passe = $_POST['passe'];
+            $pseudo      = valider("pseudo");
+            $mail        = valider("mail");
+            $passe       = $_POST['passe'];
             $vitesse_max = valider("vitesse_max");
-            $frequence = valider("frequence");
-            $distance = valider("distance");
+            $frequence   = valider("frequence");
+            $distance    = valider("distance");
 
+            // Vérification de l'unicité du pseudo
             if (pseudoExists($pseudo)) {
                 header('Location: index.php?page=inscription&erreur=pseudo_existe');
                 exit();
             }
 
+            // Vérification de l'unicité de l'adresse mail
             if (mailExists($mail)) {
                 header('Location: index.php?page=inscription&erreur=mail_existe');
                 exit();
             }
 
+            // Insertion en BDD : le mot de passe est hashé dans createUser()
             createUser($pseudo, $mail, $passe, $distance, $vitesse_max, $frequence);
-
+            
             header('Location: index.php?page=login');
             exit();
             break;
         
         case 'Logout':
+            // Destruction complète de la session
             session_destroy();
             header("Location: index.php?page=accueil");
             exit();

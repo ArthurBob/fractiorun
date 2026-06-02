@@ -52,6 +52,6 @@ CREATE TABLE plan_hebdo (
     hebdo_id INT PRIMARY KEY AUTO_INCREMENT,
     seance_id INT NOT NULL,
     user_id INT NOT NULL,
-    FOREIGN KEY (seance_id) REFERENCES seance(seance_id),
+    FOREIGN KEY (seance_id) REFERENCES seance(seance_id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES user(user_id)
 );

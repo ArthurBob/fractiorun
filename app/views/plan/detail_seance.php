@@ -7,6 +7,7 @@
 </head>
 <body>
 
+    <!-- Titre généré dynamiquement depuis les données de la séance -->
     <h1>Séance : <?= $seance['cycle'] ?> × <?= $seance['distance_course'] ?>m</h1>
 
     <div class="seance-layout">
@@ -21,6 +22,7 @@
             </div>
             <div class="seance-row">
                 <span>Allure (% de VMA) :</span>
+                <!-- Allure calculée et formatée en min'sec'' dans SeanceController.php -->
                 <span><?= $allureFormatee ?> /km</span>
             </div>
             <div class="seance-row">
@@ -29,8 +31,10 @@
             </div>
         </div>
 
+        <!-- Bloc athlète affiché uniquement si une photo est associée à la séance -->
         <?php if ($seance['photo_url']) : ?>
         <div class="athlete-bloc">
+            <!-- htmlspecialchars protège contre les injections XSS -->
             <img src="<?= htmlspecialchars($seance['photo_url']) ?>"
                  alt="<?= htmlspecialchars($seance['nom']) ?>"
                  class="athlete-photo">

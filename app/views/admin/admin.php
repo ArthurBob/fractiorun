@@ -70,14 +70,16 @@
     <?php $i = 1; ?>
     <?php foreach ($seances as $seance) : ?>
         <div class="admin-row">
+            <!-- Titre généré dynamiquement : cycle x distance_course -->
             <span>Séance <?= $i ?> : <?= $seance['cycle'] ?> × <?= $seance['distance_course'] ?>m</span>
             <div class="btn-actions">
-                
+
+                <!-- Bouton modifier : redirige vers le formulaire pré-rempli avec l'id de la séance -->
                 <a href="index.php?page=admin&action=form&id=<?= $seance['seance_id'] ?>">
                     <button class="btn-modifier">Modifier séance ✎</button>
                 </a>
 
-                
+                <!-- Bouton supprimer : envoie l'id de la séance en POST -->
                 <form action="index.php?page=admin" method="post" style="display:inline;">
                     <input type="hidden" name="seance_id" value="<?= $seance['seance_id'] ?>">
                     <button type="submit" name="action" value="Supprimer" class="btn-supprimer">Supprimer séance ✕</button>
@@ -87,7 +89,7 @@
         <?php $i++; ?>
     <?php endforeach; ?>
 
-
+    <!-- Bouton ajouter : redirige vers le formulaire vide -->
     <a href="index.php?page=admin&action=form">
         <button class="btn-ajouter">Ajouter séance</button>
     </a>
